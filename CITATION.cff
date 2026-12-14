@@ -1,0 +1,22 @@
+cff-version: 1.2.0
+message: "If you use this code, please cite the paper below."
+title: "SAHI Colony Counting"
+authors:
+  - family-names: "Külcü"
+    given-names: "Sercan"
+  - family-names: "Balpetek Külcü"
+    given-names: "Duygu"
+repository-code: "https://github.com/sercankulcu/SAHI-Colony-Counting"
+preferred-citation:
+  type: article
+  title: "Overcoming resolution constraints in automated colony counting via a high-performance deep learning framework using SAHI"
+  authors:
+    - family-names: "Külcü"
+      given-names: "Sercan"
+    - family-names: "Balpetek Külcü"
+      given-names: "Duygu"
+  journal: "Scientific Reports"
+  volume: 16
+  start: 24516
+  year: 2026
+  doi: "10.1038/s41598-026-55724-1"

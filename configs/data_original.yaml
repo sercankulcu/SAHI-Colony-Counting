@@ -2,7 +2,7 @@
 # Recommended folder structure:
 # dataset/original/images/train, dataset/original/images/val, dataset/original/images/test
 # dataset/original/labels/train, dataset/original/labels/val, dataset/original/labels/test
-path: ../dataset/original
+path: dataset/original  # relative to the repository root; use an absolute path if you run from elsewhere
 train: images/train
 val: images/val
 test: images/test

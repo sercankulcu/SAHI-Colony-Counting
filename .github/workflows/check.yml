@@ -1,0 +1,20 @@
+name: check
+
+on:
+  push:
+  pull_request:
+
+jobs:
+  syntax:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - name: Compile every script
+        run: python -m compileall -q scripts legacy_detectron2 archive
+      - name: Check the dataset configs
+        run: |
+          pip install -q pyyaml
+          python -c "import yaml; [print(f, len(yaml.safe_load(open(f))['names'])) or None for f in ('configs/data.yaml','configs/data_original.yaml')]; assert all(len(yaml.safe_load(open(f))['names'])==24 for f in ('configs/data.yaml','configs/data_original.yaml'))"

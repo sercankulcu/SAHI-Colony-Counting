@@ -24,7 +24,9 @@ def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--weights', required=True, help='YOLO best.pt path.')
     parser.add_argument('--image', required=True, help='Full-resolution image path.')
-    parser.add_argument('--model-type', default='yolo11', choices=['yolov5', 'yolov8', 'yolo11'])
+    parser.add_argument('--model-type', default='yolo11', choices=['yolov5', 'yolov8', 'yolo11'],
+                        help='Model family, for the record only: every model here is trained with Ultralytics, '
+                             'so SAHI loads it as an "ultralytics" model.')
     parser.add_argument('--slice-size', type=int, default=640)
     parser.add_argument('--overlap', type=float, default=0.20)
     parser.add_argument('--conf', type=float, default=0.50)
@@ -35,7 +37,7 @@ def main() -> None:
 
     args.output_dir.mkdir(parents=True, exist_ok=True)
     detection_model = AutoDetectionModel.from_pretrained(
-        model_type=args.model_type,
+        model_type='ultralytics',  # YOLOv5n/v8n/11n weights from Ultralytics
         model_path=args.weights,
         confidence_threshold=args.conf,
         device=args.device,

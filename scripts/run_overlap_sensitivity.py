@@ -21,7 +21,9 @@ def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--weights', required=True)
     parser.add_argument('--image-dir', type=Path, required=True)
-    parser.add_argument('--model-type', default='yolo11', choices=['yolov5', 'yolov8', 'yolo11'])
+    parser.add_argument('--model-type', default='yolo11', choices=['yolov5', 'yolov8', 'yolo11'],
+                        help='Model family, for the record only: every model here is trained with Ultralytics, '
+                             'so SAHI loads it as an "ultralytics" model.')
     parser.add_argument('--overlaps', nargs='+', type=float, default=[0.10, 0.15, 0.20, 0.25])
     parser.add_argument('--slice-size', type=int, default=640)
     parser.add_argument('--conf', type=float, default=0.50)
@@ -34,7 +36,7 @@ def main() -> None:
         raise FileNotFoundError(f'No images found in {args.image_dir}')
 
     detection_model = AutoDetectionModel.from_pretrained(
-        model_type=args.model_type,
+        model_type='ultralytics',  # YOLOv5n/v8n/11n weights from Ultralytics
         model_path=args.weights,
         confidence_threshold=args.conf,
         device=args.device,
